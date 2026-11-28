@@ -184,7 +184,7 @@ cryptography, and records every decision in an audit log.
 ### 5a. Automated tests
 
 ```bash
-cd server
+cd backend
 npm test
 npm run typecheck
 ```

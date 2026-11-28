@@ -162,7 +162,7 @@ and understanding the system.
 ## 9. Connecting to the backend later
 
 All election logic sits behind the `ElectionStore` methods (`setup`, `castVote`, `submit`,
-`runTally`). When the backend (`server/`) is ready, replace the bodies of those methods with
+`runTally`). When the backend (`backend/`) is ready, replace the bodies of those methods with
 `fetch` calls to the API and keep the screens as they are. Note the API numbers candidates
 from 1 and returns voter tokens only once. A Vite dev proxy (`'/api'` to
 `http://localhost:3001`) avoids CORS problems.

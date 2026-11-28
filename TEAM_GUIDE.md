@@ -14,9 +14,9 @@ and has four parts:
    Paillier encryption, the homomorphic tally and the integrity checks. See the
    README sections "Command-line election tools" and "Election integrity and
    confidentiality".
-2. **Backend API** (`server/`): Node + SQLite. It stores elections, hashed
+2. **Backend API** (`backend/`): Node + SQLite. It stores elections, hashed
    tokens, ciphertext-only ballots and an audit log, and runs the C++ tools for
-   all cryptography. See `server/README.md`.
+   all cryptography. See `backend/README.md`.
 3. **Interactive UI** (`ui.html`): real Paillier encryption in the browser, for
    a self-contained demo. See `README-UI.md`.
 4. **Original demo UI** (`index.html`, `frontend/App.tsx`): overview, cast-a-ballot
@@ -59,7 +59,7 @@ README.md         Project overview and high-level roadmap
 TEAM_GUIDE.md     This teammate handoff
 ```
 
-Keep UI changes in `frontend/` (the backend has its own `server/src/`). Avoid adding backend, database, or cryptographic
+Keep UI changes in `frontend/` (the backend has its own `backend/src/`). Avoid adding backend, database, or cryptographic
 logic directly into `App.tsx`; the next phase should extract those concerns
 behind typed services.
 
@@ -67,7 +67,7 @@ behind typed services.
 
 ### Phase 1: Backend foundation
 
-- Add an API service, preferably under `server/`.
+- Add an API service, preferably under `backend/`.
 - Add SQLite tables for elections, candidates, voter tokens, encrypted
   ballots, and audit events.
 - Add environment-based configuration and a safe `.env.example`.
