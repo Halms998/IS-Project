@@ -14,10 +14,12 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // Both entry pages are built: the original demo UI and the interactive Paillier UI.
+      // All three entry pages are built: the voter demo UI, the interactive Paillier UI,
+      // and the admin election/token management page.
       input: {
         main: 'index.html',
         ui: 'ui.html',
+        admin: 'admin.html',
       },
     },
   },
