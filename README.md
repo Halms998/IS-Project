@@ -30,7 +30,23 @@ npm install
 npm run dev
 ```
 
-Open the URL printed by Vite (normally `http://localhost:5173`).
+Vite serves three pages (see "Web pages" below):
+
+- `http://localhost:5173/` — voter page
+- `http://localhost:5173/admin.html` — admin: create elections, hand out tokens
+- `http://localhost:5173/ui.html` — self-contained in-browser Paillier demo
+
+The voter and admin pages call the backend API, so start it too (in a second terminal):
+
+```bash
+cd backend
+npm install
+cp .env.example .env     # then set ADMIN_API_KEY (see backend/README.md)
+npm run dev              # API on http://localhost:3001
+```
+
+The admin page asks for that `ADMIN_API_KEY` at run time. The `ui.html` demo needs no
+backend. Building the C++ tools (`make`) is required for the backend to run elections.
 
 Production build:
 

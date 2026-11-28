@@ -53,3 +53,6 @@ email.txt
 
 # Python cache
 __pycache__/
+
+# Local test-evidence capture output
+evidence*.txt
