@@ -514,31 +514,53 @@ function App() {
               <p className="eyebrow">TRANSPARENCY CENTER</p>
               <h2>Verify election integrity</h2>
               <p className="muted">
-                These checks explain what the demonstration can prove without
-                revealing individual choices.
+                {activeElection
+                  ? 'Live figures from the API, and where each integrity rule is enforced. The cryptographic checks run on the server; this page does not decrypt anything.'
+                  : 'The checks the final system enforces. Connect to the API (create an election in the admin page) to see live figures.'}
               </p>
 
+              {activeElection && (
+                <div className="metrics">
+                  <article>
+                    <span>Ballots recorded</span>
+                    <strong>{activeElection.ballotCount}</strong>
+                    <small>Ciphertext only</small>
+                  </article>
+                  <article>
+                    <span>Voter tokens used</span>
+                    <strong>{activeElection.tokensUsed}/{activeElection.tokensIssued}</strong>
+                    <small>Each token counts once</small>
+                  </article>
+                  <article>
+                    <span>Election status</span>
+                    <strong>{activeElection.status === 'tallied' ? 'Tallied' : 'Open'}</strong>
+                    <small>{activeElection.status === 'tallied' ? 'Final tally run' : 'Awaiting tally'}</small>
+                  </article>
+                </div>
+              )}
+
               {[
-                'Every ballot has a valid voter token',
-                'Duplicate tokens are rejected',
-                'Ballot authentication codes match',
-                'Encrypted total equals ballot count',
+                { label: 'Unknown voter tokens are rejected', when: 'At submission' },
+                { label: 'A token can be used only once', when: 'At submission' },
+                { label: 'Ballot authenticity codes (HMAC) are verified', when: 'At tally' },
+                { label: 'Votes counted equal the ballots received', when: 'At tally' },
+                { label: 'No votes for candidates outside the ballot', when: 'At tally' },
               ].map((check) => (
-                <div className="check-row" key={check}>
-                  <span>✓</span>
-                  <strong>{check}</strong>
-                  <small>{activeElection ? 'SERVER CHECK' : 'DEMO'}</small>
+                <div className="check-row" key={check.label}>
+                  <span>⌁</span>
+                  <strong>{check.label}</strong>
+                  <small>{activeElection ? check.when : 'DEMO'}</small>
                 </div>
               ))}
 
               <div className="verification-callout">
                 <strong>
-                  {activeElection ? 'Server-side verification' : 'Demo integrity checks'}
+                  {activeElection ? 'Verification happens on the server' : 'Demo integrity checks'}
                 </strong>
                 <span>
                   {activeElection
-                    ? 'Actual cryptographic verification is performed during the authorized tally operation.'
-                    : 'These are demonstration indicators, not independent cryptographic verification.'}
+                    ? 'Per-ballot token and authenticity checks run as votes arrive. The full cryptographic verification and the aggregate checks run when an administrator runs the final tally; the outcome, including any failure, is returned to the administrator.'
+                    : 'These are demonstration indicators, not independent cryptographic verification. The real checks run in the backend and the C++ tally.'}
                 </span>
               </div>
             </div>
