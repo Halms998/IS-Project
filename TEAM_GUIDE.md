@@ -7,7 +7,7 @@ Read it before changing the demo.
 
 The project is based on the
 [CS4783 Project 2 reference](https://github.com/wecsam/CS4783-Project-2)
-and has four parts:
+and has five parts:
 
 1. **C++ election tools** (repository root): `admin-keygen`, `admin-tokens`,
    `cast-vote`, `tally-votes` and `imap-get-votes.py`. They perform the real
@@ -19,8 +19,11 @@ and has four parts:
    all cryptography. See `backend/README.md`.
 3. **Interactive UI** (`ui.html`): real Paillier encryption in the browser, for
    a self-contained demo. See `README-UI.md`.
-4. **Original demo UI** (`index.html`, `frontend/App.tsx`): overview, cast-a-ballot
-   and integrity screens with seeded data. It is not yet connected to the API.
+4. **Voter UI** (`index.html`, `frontend/App.tsx`): overview, cast-a-ballot and
+   integrity screens, connected to the backend API.
+5. **Admin UI** (`admin.html`, `frontend/admin/`): create an election and hand out
+   voter tokens. The admin API key is pasted at run time and kept in memory only,
+   never in the source or the voter page. See the README "Web pages" section.
 
 None of this is a production voting system. Never present it as one.
 

@@ -43,17 +43,19 @@ npm run preview
 
 ```text
 .
-├── index.html            # Original demo UI entry page
+├── index.html            # Voter UI entry page
 ├── ui.html               # Interactive Paillier UI entry page
+├── admin.html            # Admin election/token management entry page
 ├── package.json
 ├── tsconfig*.json
 ├── vite.config.ts
-├── frontend/             # React code for both pages
-│   ├── App.tsx           # Demo screens and local interaction state
+├── frontend/             # React code for all three pages
+│   ├── App.tsx           # Voter screens (connected to the API)
 │   ├── main.tsx          # React entry point
 │   ├── styles.css        # Responsive dashboard styling
 │   ├── data/, types/     # Seed data and shared types
-│   └── ui/               # Interactive Paillier UI (see README-UI.md)
+│   ├── ui/               # Interactive Paillier UI (see README-UI.md)
+│   └── admin/            # Admin page: create elections, hand out tokens
 ├── backend/               # Backend API (Node + SQLite), with its own backend/src/
 ├── *.cpp, *.h, Makefile  # C++ election tools
 └── imap-get-votes.py     # Downloads e-mailed votes
@@ -239,6 +241,33 @@ These are honest gaps, worth knowing for a viva:
 The `backend/` folder is a Node + SQLite API that stores elections, tokens, encrypted ballots and
 an audit log, and runs the C++ tools above for all cryptography. See
 [`backend/README.md`](./backend/README.md) for setup, configuration and the API reference.
+
+## Web pages
+
+`npm run dev` serves three entry pages (and `npm run build` bundles all three):
+
+| Page | Who | Purpose |
+| --- | --- | --- |
+| `/` (`index.html`) | voters | Cast a ballot with a token; see election overview and integrity status. Connected to the API. |
+| `/admin.html` | administrator | Create an election (name, candidates, voter count), then view and download the voter tokens once. |
+| `/ui.html` | demo / viva | A self-contained election with real Paillier encryption in the browser (see [README-UI](./README-UI.md)). |
+
+### Admin page and the admin key
+
+The admin routes (`POST /elections`, `/tally`, `/audit`) are protected by the `x-admin-key`
+header. The admin page keeps that key out of voter hands:
+
+- The administrator **pastes the key into a password field at run time**. It is never written
+  into the source or the built JavaScript, so nobody who views the voter page can read it.
+- It is held in **memory only** (React state, not `localStorage`), sent only on the admin
+  requests this page makes, and cleared on reload.
+- The voter page (`/`) never imports the admin page or references the key.
+
+Tokens are shown **once**, right after an election is created: the database stores only their
+hashes. Save them then (Download CSV or Copy all) and give each voter exactly one.
+
+For production, the key would move fully server-side behind an admin login/session instead of
+being entered in the browser. The current approach is appropriate for a demo.
 
 ## Contributions
 
